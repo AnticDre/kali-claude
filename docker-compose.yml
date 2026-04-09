@@ -1,0 +1,20 @@
+services:
+  kali:
+    build: .
+    image: kali-claude:latest
+    container_name: kali-claude
+    stdin_open: true
+    tty: true
+    environment:
+      - ANTHROPIC_API_KEY=
+    volumes:
+      - ./workspace:/work
+      - ./tests:/work/tests:ro
+      - kali_home:/home/operator
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    network_mode: host
+
+volumes:
+  kali_home:
